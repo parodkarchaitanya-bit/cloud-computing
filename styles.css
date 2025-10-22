@@ -1,0 +1,237 @@
+/* Basic Reset and Variables */
+:root {
+    --primary-color: #ff6f61; /* Coral/Goan Sunset Colour */
+    --secondary-color: #3f51b5; /* Deep Blue */
+    --text-color: #333;
+    --background-color: #f4f4f9;
+    --card-background: #fff;
+    --shadow-light: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark Mode Variables */
+.dark-mode {
+    --text-color: #f4f4f9;
+    --background-color: #1a1a2e;
+    --card-background: #2a2a4a;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Header and Navigation */
+header {
+    background: var(--primary-color);
+    color: white;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-light);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 500;
+    transition: opacity 0.3s;
+}
+
+nav a:hover {
+    opacity: 0.8;
+}
+
+/* Theme Toggle Button */
+#theme-toggle {
+    background: none;
+    border: 2px solid white;
+    color: white;
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    margin-left: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('goa_beach_fest_placeholder.jpg') no-repeat center center/cover;
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 0 5%;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    background: var(--secondary-color);
+    color: white;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background: #5c6bc0;
+}
+
+/* Festival Cards */
+.festival-card {
+    display: flex;
+    align-items: center;
+    padding: 40px 5%;
+    margin: 40px auto;
+    max-width: 1200px;
+    background: var(--card-background);
+    border-radius: 10px;
+    box-shadow: var(--shadow-light);
+}
+
+.card-content {
+    flex: 1;
+    padding-right: 30px;
+}
+
+.festival-card.reverse .card-content {
+    padding-right: 0;
+    padding-left: 30px;
+}
+
+.card-image {
+    width: 40%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: var(--shadow-light);
+}
+
+.festival-card h2 {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.festival-card p {
+    margin-bottom: 15px;
+}
+
+.festival-card .date {
+    font-style: italic;
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+.festival-card ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+.festival-card ul li {
+    margin-bottom: 5px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.festival-card ul li::before {
+    content: "\2022"; /* Bullet point */
+    color: var(--primary-color);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px 5%;
+    background: var(--secondary-color);
+    color: white;
+    margin-top: 40px;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    nav {
+        margin-top: 10px;
+    }
+
+    nav a, #theme-toggle {
+        margin: 5px 10px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .festival-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .festival-card.reverse {
+        flex-direction: column; /* Revert for small screens */
+    }
+
+    .card-content {
+        padding-right: 0;
+        padding-bottom: 20px;
+    }
+
+    .festival-card.reverse .card-content {
+        padding-left: 0;
+        padding-top: 20px;
+        order: 2; /* Move content below image on mobile for reverse card */
+    }
+
+    .card-image {
+        width: 100%;
+    }
+}
